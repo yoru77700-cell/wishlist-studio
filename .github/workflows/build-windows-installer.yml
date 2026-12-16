@@ -12,6 +12,8 @@ on:
           - arm64
         default: x64
   push:
+    branches:
+      - main
     tags:
       - "v*"
 
