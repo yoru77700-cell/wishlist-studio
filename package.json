@@ -1,0 +1,32 @@
+{
+  "name": "wishlist-studio",
+  "version": "1.3.4",
+  "description": "A private desktop wishlist and AI-assisted planning studio",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --check main.js && node --check preload.js && node --check renderer/app.js",
+    "build:windows": "npm test && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^34.3.3",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.wishlist.studio",
+    "productName": "Wishlist Studio",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["main.js", "preload.js", "renderer/**/*", "package.json"],
+    "artifactName": "Wishlist-Studio-Setup-${version}-${arch}.${ext}",
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
