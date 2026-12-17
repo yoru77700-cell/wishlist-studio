@@ -1,0 +1,14 @@
+{
+  "name": "Wishlist Studio",
+  "short_name": "Wishlist",
+  "description": "A private, personal space for the things you wish for.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#19171f",
+  "theme_color": "#19171f",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
