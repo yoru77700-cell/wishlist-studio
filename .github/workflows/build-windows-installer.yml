@@ -1,21 +1,17 @@
 name: Build Wishlist Studio Windows Installer
 
 on:
+  push:
+    branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       build_arch:
         description: Windows architecture
         required: true
         type: choice
-        options:
-          - x64
-          - arm64
+        options: [x64, arm64]
         default: x64
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
 
 permissions:
   contents: read
@@ -26,60 +22,33 @@ concurrency:
 
 jobs:
   build:
-    name: Build NSIS installer (${{ inputs.build_arch || 'x64' }})
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Verify application source is present
-        shell: pwsh
-        run: |
-          if (!(Test-Path "package.json")) {
-            throw "Wishlist Studio source is missing. Commit the application source (package.json, main.js, preload.js, renderer/, etc.) before running this workflow."
-          }
-          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
-          if (!$pkg.scripts.'build:windows') {
-            throw "package.json must define the build:windows script."
-          }
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Run tests
+      - name: Test and compile renderer
         run: npm test
-
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
-
+      - name: Audit all dependencies
+        run: npm audit --audit-level=high
       - name: Build Windows installer
         shell: pwsh
         run: |
           $arch = "${{ inputs.build_arch || 'x64' }}"
-          if ($arch -eq "arm64") {
-            npx electron-builder --win nsis --arm64
-          } else {
-            npm run build:windows
-          }
-
-      - name: Verify installer output
+          if ($arch -eq "arm64") { npx electron-builder --win nsis --arm64 }
+          else { npm run build:windows }
+      - name: Verify installer
         shell: pwsh
         run: |
           $files = Get-ChildItem "release" -Filter "*.exe" -File -ErrorAction SilentlyContinue
-          if (!$files -or $files.Count -eq 0) {
-            throw "Build completed without producing a Windows .exe installer."
-          }
+          if (!$files -or $files.Count -eq 0) { throw "No Windows installer was produced." }
           Get-FileHash $files.FullName -Algorithm SHA256 | Format-Table -AutoSize
-
-      - name: Upload installer
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: Wishlist-Studio-Windows-Installer
           path: release/*.exe
