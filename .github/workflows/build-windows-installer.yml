@@ -31,6 +31,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Refresh patched transitive dependencies
+        run: npm audit fix --no-fund
       - name: Test and compile renderer
         run: npm test
       - name: Audit all dependencies
