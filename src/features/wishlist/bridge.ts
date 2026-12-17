@@ -15,7 +15,7 @@ export interface WishlistBridge {
   ai: { complete(input: { prompt: string; itemIds: string[] }): Promise<{ text: string }> };
   shell: { openExternal(url: string): Promise<void> };
 }
-declare global { interface Window { wishlist?: WishlistBridge } }
+declare global { interface Window { wishlist?: WishlistBridge; wishlistPlatform?: "electron" | "web" } }
 export const presets: Record<Provider, { label: string; model: string; baseUrl: string }> = {
   openai: { label: 'OpenAI', model: 'gpt-4.1-mini', baseUrl: 'https://api.openai.com/v1' },
   anthropic: { label: 'Anthropic', model: 'claude-sonnet-4-5', baseUrl: 'https://api.anthropic.com' },
