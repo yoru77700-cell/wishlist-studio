@@ -49,7 +49,7 @@ export const webBridge: WishlistBridge = {
     async keyStatus(_provider: Provider) { return { configured: false, storage: "none" as const }; },
     async saveKey() { throw new Error("API keys are not stored by the public web version. Use the Windows app for AI provider connections."); }
   },
-  async ai() { throw new Error("AI provider connections are available in the Windows desktop app, not the public web version."); },
+  ai: { async complete() { throw new Error("AI provider connections are available in the Windows desktop app, not the public web version."); } },
   shell: {
     async openExternal(url) {
       const parsed = new URL(url);
