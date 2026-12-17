@@ -1,23 +1,36 @@
 {
   "name": "wishlist-studio",
-  "version": "1.3.4",
-  "description": "A private desktop wishlist and AI-assisted planning studio",
+  "version": "1.4.0",
+  "description": "A private, local-first wishlist manager for Windows",
   "main": "main.js",
   "license": "UNLICENSED",
   "scripts": {
-    "test": "node --check main.js && node --check preload.js && node --check renderer/app.js",
+    "dev": "vite --host 127.0.0.1",
+    "build:renderer": "vite build",
+    "test": "node --check main.js && node --check preload.js && npm run build:renderer",
     "build:windows": "npm test && electron-builder --win nsis --x64"
   },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^0.575.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.3.4"
+  },
   "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
     "electron": "^34.3.3",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "vite": "^8.1.7"
   },
   "build": {
     "appId": "local.wishlist.studio",
     "productName": "Wishlist Studio",
     "asar": true,
     "directories": { "output": "release" },
-    "files": ["main.js", "preload.js", "renderer/**/*", "package.json"],
+    "files": ["main.js", "preload.js", "dist/**/*", "package.json"],
     "artifactName": "Wishlist-Studio-Setup-${version}-${arch}.${ext}",
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
     "nsis": {
