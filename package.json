@@ -22,7 +22,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^5.2.0",
     "electron": "^45.8.1",
-    "electron-builder": "^27.0.0",
+    "electron-builder": "27.0.0-alpha.17",
     "vite": "^8.1.7"
   },
   "build": {
